@@ -1,0 +1,241 @@
+/* =========================================================
+   TechStore - Login page
+   Place at: /Techstore/assets/css/login.css
+   ========================================================= */
+
+:root {
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --ink-900: #0f172a;
+    --ink-600: #475569;
+    --ink-400: #94a3b8;
+    --line: #d1d5db;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body.login-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink-900);
+    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+}
+
+.login-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+/* ---------- Card ---------- */
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 35px 32px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* ---------- Brand ---------- */
+.login-brand {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.brand-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background: var(--blue-600);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-brand h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.brand-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ink-600);
+}
+
+.login-title {
+    margin: 0 0 20px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-600);
+}
+
+/* ---------- Alert ---------- */
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.alert svg { flex-shrink: 0; margin-top: 1px; }
+
+.alert-danger {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--danger-text);
+}
+
+/* ---------- Form ---------- */
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-900);
+}
+
+.input-wrap { position: relative; }
+
+.input-wrap input {
+    width: 100%;
+    height: 44px;
+    padding: 0 42px 0 40px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink-900);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input-wrap input::placeholder { color: var(--ink-400); }
+
+.input-wrap input:focus {
+    outline: none;
+    border-color: var(--blue-600);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Browser autofill এর নীল background সরানো */
+.input-wrap input:-webkit-autofill,
+.input-wrap input:-webkit-autofill:hover,
+.input-wrap input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #fff inset;
+    -webkit-text-fill-color: var(--ink-900);
+}
+
+.icon-left {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-400);
+    pointer-events: none;
+}
+
+.input-wrap input:focus ~ .icon-left,
+.input-wrap:focus-within .icon-left { color: var(--blue-600); }
+
+.toggle-password {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    color: var(--ink-400);
+    cursor: pointer;
+}
+
+.toggle-password:hover { color: var(--ink-600); background: #f1f5f9; }
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--blue-600);
+    outline-offset: 1px;
+}
+
+/* ---------- Button ---------- */
+.btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary { background: var(--blue-600); color: #fff; }
+.btn-primary:hover { background: var(--blue-700); }
+
+.btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+.btn:disabled { cursor: not-allowed; opacity: 0.85; }
+
+.spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.btn.loading .spinner { display: inline-block; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Footer ---------- */
+.login-footer {
+    margin: 20px 0 0;
+    font-size: 13px;
+    color: var(--ink-400);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+    .login-card { padding: 28px 22px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner { animation-duration: 1.5s; }
+    .input-wrap input, .btn { transition: none; }
+}
