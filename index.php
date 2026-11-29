@@ -106,7 +106,7 @@ $recent_sales_result = $conn->query($recent_sales_query);
             <div class="dashboard-welcome">
                 <div>
                     <h1>Welcome back, Admin</h1>
-                    <p>Manage your products, customers and sales in one place.</p>
+                    <p>Here's what's happening with your store today.</p>
                 </div>
 
                 <div class="dashboard-date">
