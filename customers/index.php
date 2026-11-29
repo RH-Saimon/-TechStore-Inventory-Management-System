@@ -34,6 +34,27 @@ $result = $conn->query($sql);
 
         <div class="products-container">
 
+            <?php if (isset($_GET['error'])): ?>
+
+                <?php if ($_GET['error'] == 'customer_has_sales'): ?>
+                    <div class="alert alert-danger">
+                        This customer cannot be deleted because sales records exist.
+                    </div>
+
+                <?php elseif ($_GET['error'] == 'delete_failed'): ?>
+                    <div class="alert alert-danger">
+                        Failed to delete customer.
+                    </div>
+                <?php endif; ?>
+
+            <?php endif; ?>
+
+
+            <?php if (isset($_GET['success']) && $_GET['success'] == 'customer_deleted'): ?>
+                <div class="alert alert-success">
+                    Customer deleted successfully!
+                </div>
+            <?php endif; ?>
             <div class="products-header">
                 <div>
                     <h2>Customer List</h2>
