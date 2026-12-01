@@ -1,4 +1,18 @@
+# VS Code
 .vscode/
+
+# OS files
 .DS_Store
 Thumbs.db
+
+# Logs
 *.log
+
+# Composer dependencies
+/vendor/
+
+# Sensitive configuration
+/config/mail.php
+
+# Temporary test files
+/send_mail.php

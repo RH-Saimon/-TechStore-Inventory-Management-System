@@ -16,27 +16,60 @@
             <path d="m21 21-4.35-4.35"></path>
         </svg>
 
-        <input type="text" placeholder="Search products, customers...">
+        <form action="/Techstore/products/index.php" method="GET" class="navbar-search">
+
+            <input type="text" name="search" placeholder="Search products..." autocomplete="off">
+        </form>
     </div>
 
     <div class="admin-info">
 
         <!-- Notification -->
-        <span class="notification-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 width="20"
-                 height="20"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.8"
-                 stroke-linecap="round"
-                 stroke-linejoin="round">
+        <div class="notification-wrapper">
 
-                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                <path d="M10 21h4"/>
-            </svg>
-        </span>
+            <button type="button" class="notification-icon" id="notificationBtn">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+
+                <span class="notification-badge" id="notificationBadge">!</span>
+
+            </button>
+
+            <div class="notification-panel" id="notificationPanel">
+
+                <div class="notification-header">
+                    <h3>Notifications</h3>
+                </div>
+
+                <div class="notification-body">
+                    <div class="notification-item">
+                        <strong>📦 Inventory Alert</strong>
+                        <p>Check products with low stock.</p>
+                        <a href="/Techstore/index.php">View Dashboard</a>
+                    </div>
+
+                    <div class="notification-item">
+                        <strong>🛒 Pending Orders</strong>
+                        <p>Check orders waiting for confirmation.</p>
+                        <a href="/Techstore/orders/index.php">View Orders</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
 
         <!-- Admin Profile -->
         <div class="admin-dropdown-wrapper">
@@ -97,4 +130,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+const notificationBtn = document.getElementById("notificationBtn");
+const notificationPanel = document.getElementById("notificationPanel");
+
+if (notificationBtn && notificationPanel) {
+
+    notificationBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        notificationPanel.classList.toggle("show");
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!notificationPanel.contains(e.target) &&
+            !notificationBtn.contains(e.target)) {
+            notificationPanel.classList.remove("show");
+        }
+    });
+
+}
+
 </script>

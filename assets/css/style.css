@@ -2426,3 +2426,723 @@ body {
     border-left: 3px solid #3b82f6;
 }
 
+/* ==============================
+   ORDERS PAGE
+============================== */
+
+.orders-page {
+    padding: 25px;
+}
+
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.orders-header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.orders-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.orders-table-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.orders-table th {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.orders-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.orders-table tr:hover {
+    background: #f8fafc;
+}
+
+/* Order Status Badges */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.status-confirmed {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.status-processing {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-shipped {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.status-delivered {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Orders View Details Button */
+
+.view-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #2563eb;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.view-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Orders Search & Filter */
+
+.orders-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.orders-search input {
+    width: 320px;
+    padding: 11px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: #ffffff;
+    transition: 0.3s;
+}
+
+.orders-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.orders-filter select {
+    padding: 11px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+    color: #475569;
+    cursor: pointer;
+    outline: none;
+}
+
+.orders-filter select:focus {
+    border-color: #2563eb;
+}
+
+@media (max-width: 768px) {
+    .orders-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .orders-search input {
+        width: 100%;
+    }
+}
+
+.search-btn {
+    padding: 11px 18px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.search-btn:hover {
+    background: #1d4ed8;
+}
+
+/* ==============================
+   ORDER DETAILS PAGE
+============================== */
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.details-header h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.details-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.details-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
+}
+
+.details-card h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+.details-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.details-card th {
+    width: 180px;
+    background: #f8fafc;
+    color: #475569;
+    text-align: left;
+    padding: 14px;
+}
+
+.details-card td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.products-card table th {
+    width: auto;
+    background: #f1f5f9;
+}
+
+.products-card table td,
+.products-card table th {
+    padding: 15px;
+}
+
+.products-card table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.products-card h3 {
+    text-align: right;
+    font-size: 22px;
+    margin-top: 25px;
+    color: #1e293b;
+    padding: 18px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+/* Status Form */
+
+.customer-card form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.customer-card form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.customer-card form select {
+    padding: 10px 14px;
+    min-width: 180px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    margin-right: 10px;
+}
+
+.customer-card form select:focus {
+    border-color: #2563eb;
+}
+
+.customer-card form button {
+    padding: 10px 18px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.customer-card form button:hover {
+    background: #1d4ed8;
+}
+
+.back-btn {
+    background: #64748b !important;
+}
+
+.back-btn:hover {
+    background: #475569 !important;
+}
+
+@media (max-width: 768px) {
+    .details-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .details-card {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .customer-card form select {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .customer-card form button {
+        width: 100%;
+    }
+}
+
+.details-header .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.details-header .back-btn:hover {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+/* Customer Information Grid */
+
+.customer-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+    padding: 16px 18px;
+}
+
+.info-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.info-label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.info-value {
+    font-size: 15px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Status Update Section */
+
+.status-update-section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #e5eaf1;
+}
+
+.status-update-section h2 {
+    margin-bottom: 18px;
+}
+
+.status-update-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.status-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.status-form-group label {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.status-form-group select {
+    min-width: 200px;
+    padding: 11px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #fff;
+    outline: none;
+}
+
+.update-status-btn {
+    padding: 11px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.update-status-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .customer-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-item.full-width {
+        grid-column: auto;
+    }
+
+    .status-update-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .status-form-group select {
+        width: 100%;
+    }
+
+    .update-status-btn {
+        width: 100%;
+    }
+}
+
+/* Ordered Products Improvement */
+
+.products-card {
+    margin-bottom: 25px;
+}
+
+.products-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+.products-card table th {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 15px 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.products-card table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.products-card table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.products-card table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Total Amount */
+
+.products-card h3 {
+    margin-top: 20px;
+    padding: 22px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    text-align: right;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.products-card h3 span {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+/* Orders Dashboard Cards */
+
+.orders-card {
+    border-left: 4px solid #6366f1;
+}
+
+.orders-card .stat-icon {
+    background: #eef2ff;
+    color: #6366f1;
+}
+
+.pending-orders-card {
+    border-left: 4px solid #f59e0b;
+}
+
+.pending-orders-card .stat-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+/* Dashboard Statistics Grid */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Responsive Dashboard Cards */
+@media (max-width: 1100px) {
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dashboard Section Spacing */
+.dashboard-section,
+.low-stock-section,
+.recent-sales-section,
+.chart-section {
+    margin-bottom: 24px;
+}
+
+/* Dashboard Table Hover */
+table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Dashboard Card Hover */
+.stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* Clickable Dashboard Cards */
+a.stat-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+a.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+a.stat-card .stat-info h2 {
+    color: #111827;
+}
+
+/* Dashboard Stat Cards */
+a.stat-card {
+    display: block;
+    text-decoration: none !important;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+a.stat-card h2,
+a.stat-card p,
+a.stat-card span {
+    text-decoration: none !important;
+}
+
+/* Recent Sales Header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+.view-all-btn {
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.view-all-btn:hover {
+    background: #eff6ff;
+}
+
+/* Notification System */
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-icon {
+    position: relative;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 17px;
+    height: 17px;
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-panel {
+    display: none;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 280px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    z-index: 999;
+    overflow: hidden;
+}
+
+.notification-panel.show {
+    display: block;
+}
+
+.notification-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.notification-item {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-item strong {
+    font-size: 14px;
+}
+
+.notification-item p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.notification-item a {
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+}

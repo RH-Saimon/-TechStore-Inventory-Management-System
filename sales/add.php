@@ -3,6 +3,9 @@
 include '../includes/auth.php';
 include '../config/db.php';
 
+require_once '../includes/low_stock_mail.php';
+require_once '../includes/order_confirmation_mail.php';
+
 $message = "";
 $error = "";
 
@@ -17,8 +20,8 @@ $products = $conn->query($product_query);
 // Handle sale submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $customer_id = $_POST['customer_id'];
-    $product_id = $_POST['product_id'];
+    $customer_id = (int)$_POST['customer_id'];
+    $product_id = (int)$_POST['product_id'];
     $quantity = (int)$_POST['quantity'];
 
     if ($customer_id <= 0 || $product_id <= 0 || $quantity <= 0) {
@@ -26,22 +29,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
 
         // Get product information
-        $sql = "SELECT price, stock FROM products WHERE id = ?";
+        $sql = "SELECT product_name, price, stock FROM products WHERE id = ?";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("i", $product_id);
         $stmt->execute();
         $result = $stmt->get_result();
         $product = $result->fetch_assoc();
 
-        if (!$product) {
-            $error = "Product not found.";
+        // Get customer information
+        $sql = "SELECT customer_name, email FROM customers WHERE id = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("i", $customer_id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $customer = $result->fetch_assoc();
+
+        if (!$product || !$customer) {
+            $error = "Customer or product not found.";
         } elseif ($quantity > $product['stock']) {
             $error = "Insufficient stock available!";
         } else {
 
             $total_price = $product['price'] * $quantity;
 
-            // Start transaction
             $conn->begin_transaction();
 
             try {
@@ -67,19 +77,42 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 // Commit transaction
                 $conn->commit();
 
+                // Send order confirmation email
+                sendOrderConfirmationEmail(
+                    $customer['email'],
+                    $customer['customer_name'],
+                    $product['product_name'],
+                    $quantity,
+                    $total_price
+                );
+
+                // Send low stock alert if remaining stock is low
+                $remaining_stock = $product['stock'] - $quantity;
+
+                if ($remaining_stock <= 5) {
+                    sendLowStockEmail(
+                        $product['product_name'],
+                        '',
+                        $remaining_stock
+                    );
+                }
+
                 header("Location: index.php");
                 exit();
 
             } catch (Exception $e) {
 
-                $conn->rollback();
+                if ($conn->errno) {
+                    $conn->rollback();
+                }
+
+                error_log("Sale processing error: " . $e->getMessage());
                 $error = "Sale failed. Please try again.";
             }
         }
     }
 }
 ?>
-
 <div class="container">
 
     <?php include '../includes/sidebar.php'; ?>

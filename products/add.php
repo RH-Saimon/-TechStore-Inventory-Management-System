@@ -4,6 +4,8 @@ include '../includes/auth.php';
 
 include '../includes/db.php';
 
+require_once '../includes/low_stock_mail.php';
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $product_name = trim($_POST['product_name']);
@@ -51,9 +53,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     );
 
     if ($stmt->execute()) {
+
+        // Send low stock alert if stock is 5 or less
+        if ($stock <= 5) {
+            sendLowStockEmail($product_name, $brand, $stock);
+        }
+
         $_SESSION['success'] = "Product added successfully!";
         header("Location: index.php");
         exit();
+
     }
      else {
         echo "Error adding product: " . $conn->error;

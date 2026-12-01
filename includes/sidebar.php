@@ -89,7 +89,28 @@
             </a>
         </li>
 
-    </ul>
+            <li>
+                <a href="/Techstore/orders/index.php"
+                class="<?php echo (strpos($_SERVER['PHP_SELF'], '/orders/') !== false) ? 'active' : ''; ?>">
+
+                    <span class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+
+                            <path d="M6 2h12l2 4H4l2-4Z"/>
+                            <path d="M4 6v14h16V6"/>
+                            <path d="M9 10h6"/>
+                            <path d="M9 14h6"/>
+
+                        </svg>
+                    </span>
+
+                    <span>Orders</span>
+                </a>
+            </li>
+
+        </ul>
 
     <div class="sidebar-logout">
         <a href="/Techstore/logout.php">

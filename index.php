@@ -38,15 +38,33 @@ $sales_query = "SELECT SUM(total_price) AS total_sales FROM sales";
 $sales_result = $conn->query($sales_query);
 $total_sales = $sales_result->fetch_assoc()['total_sales'] ?? 0;
 
-// Sales Trend - Last 7 Days
+// Total Orders
+$orders_query = "SELECT COUNT(*) AS total_orders FROM orders";
+$orders_result = $conn->query($orders_query);
+$total_orders = $orders_result->fetch_assoc()['total_orders'] ?? 0;
+
+// Pending Orders
+$pending_orders_query = "SELECT COUNT(*) AS pending_orders FROM orders WHERE order_status = 'Pending'";
+$pending_orders_result = $conn->query($pending_orders_query);
+$pending_orders = $pending_orders_result->fetch_assoc()['pending_orders'] ?? 0;
+
+// Sales Trend - Last 7 Days (Including Zero Sales Days)
 $chart_sales_query = "
     SELECT 
-        DATE(sale_date) AS sale_day,
-        SUM(total_price) AS daily_sales
-    FROM sales
-    WHERE sale_date >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
-    GROUP BY DATE(sale_date)
-    ORDER BY sale_day ASC
+        calendar.sale_day,
+        COALESCE(SUM(s.total_price), 0) AS daily_sales
+    FROM (
+        SELECT CURDATE() - INTERVAL 6 DAY AS sale_day
+        UNION SELECT CURDATE() - INTERVAL 5 DAY
+        UNION SELECT CURDATE() - INTERVAL 4 DAY
+        UNION SELECT CURDATE() - INTERVAL 3 DAY
+        UNION SELECT CURDATE() - INTERVAL 2 DAY
+        UNION SELECT CURDATE() - INTERVAL 1 DAY
+        UNION SELECT CURDATE()
+    ) AS calendar
+    LEFT JOIN sales s ON DATE(s.sale_date) = calendar.sale_day
+    GROUP BY calendar.sale_day
+    ORDER BY calendar.sale_day ASC
 ";
 
 $chart_sales_result = $conn->query($chart_sales_query);
@@ -117,7 +135,7 @@ $recent_sales_result = $conn->query($recent_sales_query);
             <!-- Dashboard Statistics -->
             <div class="dashboard-stats">
 
-                <div class="stat-card products-card">
+                <a href="products/index.php" class="stat-card products-card">
                     <div class="stat-info">
                         <span class="stat-title">Total Products</span>
                         <h2><?php echo $total_products; ?></h2>
@@ -133,9 +151,9 @@ $recent_sales_result = $conn->query($recent_sales_query);
                             <path d="m7.5 5.5 9 5"/>
                         </svg>
                     </div>
-                </div>
+                </a>
 
-                <div class="stat-card customers-card">
+                <a href="customers/index.php" class="stat-card customers-card">
                     <div class="stat-info">
                         <span class="stat-title">Total Customers</span>
                         <h2><?php echo $total_customers; ?></h2>
@@ -151,9 +169,9 @@ $recent_sales_result = $conn->query($recent_sales_query);
                             <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                         </svg>
                     </div>
-                </div>
+                </a>
 
-                <div class="stat-card sales-card">
+                <a href="sales/index.php" class="stat-card sales-card">
                     <div class="stat-info">
                         <span class="stat-title">Total Sales</span>
                         <h2>৳<?php echo number_format($total_sales, 2); ?></h2>
@@ -168,9 +186,9 @@ $recent_sales_result = $conn->query($recent_sales_query);
                             <path d="M17 7h3v3"/>
                         </svg>
                     </div>
-                </div>
+                </a>
 
-                <div class="stat-card stock-card">
+                <a href="products/index.php" class="stat-card stock-card">
                     <div class="stat-info">
                         <span class="stat-title">Stock Available</span>
                         <h2><?php echo $total_stock; ?></h2>
@@ -185,9 +203,9 @@ $recent_sales_result = $conn->query($recent_sales_query);
                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
                         </svg>
                     </div>
-                </div>
+                </a>
 
-                <div class="stat-card inventory-card">
+                <a href="products/index.php" class="stat-card inventory-card">
                     <div class="stat-info">
                         <span class="stat-title">Inventory Value</span>
                         <h2>৳<?php echo number_format($total_value, 2); ?></h2>
@@ -202,7 +220,43 @@ $recent_sales_result = $conn->query($recent_sales_query);
                             <path d="M16 15h2"/>
                         </svg>
                     </div>
-                </div>
+                </a>
+
+                <a href="orders/index.php" class="stat-card orders-card">
+                    <div class="stat-info">
+                        <span class="stat-title">Total Orders</span>
+                        <h2><?php echo $total_orders; ?></h2>
+                        <p>Orders received from store</p>
+                    </div>
+
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <path d="M7 8h10"/>
+                            <path d="M7 12h10"/>
+                            <path d="M7 16h6"/>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="orders/index.php" class="stat-card pending-orders-card">
+                    <div class="stat-info">
+                        <span class="stat-title">Pending Orders</span>
+                        <h2><?php echo $pending_orders; ?></h2>
+                        <p>Orders awaiting confirmation</p>
+                    </div>
+
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 2"/>
+                        </svg>
+                    </div>
+                </a>
 
             </div>
 
@@ -280,7 +334,11 @@ $recent_sales_result = $conn->query($recent_sales_query);
 
                 <div class="recent-sales">
 
-                    <h2>Recent Sales</h2>
+                    <div class="section-header">
+                        <h2>Recent Sales</h2>
+
+                        <a href="sales/index.php" class="view-all-btn">View All</a>
+                    </div>
 
                     <table>
                         <thead>
