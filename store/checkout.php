@@ -68,6 +68,14 @@ foreach ($_SESSION['cart'] as $item) {
                 </div>
 
                 <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required>
+                </div>
+
+                <div class="form-group">
                     <label>Delivery Address</label>
                     <textarea name="address"
                               placeholder="Enter your full delivery address"

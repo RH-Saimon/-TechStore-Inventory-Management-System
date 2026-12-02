@@ -239,3 +239,31 @@ body.login-page {
     .spinner { animation-duration: 1.5s; }
     .input-wrap input, .btn { transition: none; }
 }
+
+/* ---------- Register Link ---------- */
+.register-link {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.register-link p {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--ink-600);
+}
+
+.register-link a {
+    display: inline-block;
+    color: var(--blue-600);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.register-link a:hover {
+    color: var(--blue-700);
+    text-decoration: underline;
+}

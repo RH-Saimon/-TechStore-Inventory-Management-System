@@ -7,9 +7,37 @@ if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = [];
 }
 
-$sql = "SELECT * FROM products ORDER BY id DESC";
-$result = $conn->query($sql);
+$search = trim($_GET['search'] ?? '');
+$category = trim($_GET['category'] ?? '');
+
+if ($category !== '') {
+
+    $sql = "SELECT * FROM products WHERE category = ? ORDER BY id DESC";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $category);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+} elseif ($search !== '') {
+
+    $sql = "SELECT * FROM products
+            WHERE product_name LIKE ?
+            OR brand LIKE ?
+            ORDER BY id DESC";
+
+    $stmt = $conn->prepare($sql);
+    $search_term = "%" . $search . "%";
+    $stmt->bind_param("ss", $search_term, $search_term);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+} else {
+
+    $sql = "SELECT * FROM products ORDER BY id DESC";
+    $result = $conn->query($sql);
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +46,6 @@ $result = $conn->query($sql);
     <title>TechStore | Online Shopping</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
-
 </head>
 
 <body>
@@ -57,45 +84,129 @@ $result = $conn->query($sql);
     </section>
 
 
-    <!-- Categories -->
+    <!-- Explore Categories -->
     <section class="categories" id="categories">
 
-        <h2>Shop by Category</h2>
+        <div class="category-heading">
+            <span class="category-subtitle">FIND YOUR GEAR</span>
+            <h2>Explore Categories</h2>
+            <p>Find the perfect accessories for your setup.</p>
+        </div>
 
         <div class="category-grid">
 
-            <div class="category-card">
-                <h3>🖱️ Mouse</h3>
-            </div>
+            <a href="index.php?category=Mouse#products" class="category-card">
+                <div class="category-card-content">
+                    <div class="category-image">
+                        <img src="assets/images/products/mouse.png" alt="Mouse">
+                    </div>
+                    <h3>Mouse</h3>
+                    <span class="category-explore">Explore Mouse →</span>
+                </div>
+            </a>
 
-            <div class="category-card">
-                <h3>⌨️ Keyboard</h3>
-            </div>
+            <a href="index.php?category=Keyboard#products" class="category-card">
+                <div class="category-card-content">
+                    <div class="category-image">
+                        <img src="assets/images/products/keyboard.png" alt="Keyboard">
+                    </div>
+                    <h3>Keyboard</h3>
+                    <span class="category-explore">Explore Keyboard →</span>
+                </div>
+            </a>
 
-            <div class="category-card">
-                <h3>🖥️ Monitor</h3>
-            </div>
+            <a href="index.php?category=Monitor#products" class="category-card">
+                <div class="category-card-content">
+                    <div class="category-image">
+                        <img src="assets/images/products/monitor.png" alt="Monitor">
+                    </div>
+                    <h3>Monitor</h3>
+                    <span class="category-explore">Explore Monitor →</span>
+                </div>
+            </a>
 
-            <div class="category-card">
-                <h3>💾 Storage</h3>
-            </div>
+            <a href="index.php?category=Storage#products" class="category-card">
+                <div class="category-card-content">
+                    <div class="category-image">
+                        <img src="assets/images/products/ssd.png" alt="Storage">
+                    </div>
+                    <h3>Storage</h3>
+                    <span class="category-explore">Explore Storage →</span>
+                </div>
+            </a>
 
-            <div class="category-card">
-                <h3>⚙️ Other</h3>
-            </div>
+            <a href="index.php?category=Other#products" class="category-card">
+                <div class="category-card-content">
+                    <div class="category-image">
+                        <img src="assets/images/products/wifi-adapter.png" alt="Other Accessories">
+                    </div>
+                    <h3>Other Accessories</h3>
+                    <span class="category-explore">Explore Accessories →</span>
+                </div>
+            </a>
 
         </div>
-
     </section>
 
 
-    <!-- Products -->
+    <!-- Products Section -->
     <section class="products-section" id="products">
 
-        <h2>Featured Products</h2>
+        <div class="products-heading">
 
-        <p>Explore our latest computer accessories and products.</p>
+            <?php if ($category !== ''): ?>
 
+                <h2><?php echo htmlspecialchars($category); ?> Products</h2>
+
+            <?php elseif ($search !== ''): ?>
+
+                <h2>Search Results</h2>
+
+            <?php else: ?>
+
+                <h2>Featured Products</h2>
+
+            <?php endif; ?>
+
+        </div>
+
+
+        <!-- Search Form -->
+        <form method="GET" action="index.php#products" class="product-search-form">
+
+            <div class="search-input-wrap">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search products by name or brand..."
+                    value="<?php echo htmlspecialchars($search); ?>"
+                >
+
+                <?php if ($search !== ''): ?>
+
+                    <a href="index.php#products" class="clear-search">✕</a>
+
+                <?php endif; ?>
+
+            </div>
+
+            <button type="submit">🔍 Search</button>
+
+        </form>
+
+
+        <!-- Clear Category Filter -->
+        <?php if ($category !== '' || $search !== ''): ?>
+
+            <div class="filter-reset">
+                <a href="index.php#products">View All Products</a>
+            </div>
+
+        <?php endif; ?>
+
+
+        <!-- Product Grid -->
         <div class="product-grid">
 
             <?php if ($result && $result->num_rows > 0): ?>
@@ -105,42 +216,21 @@ $result = $conn->query($sql);
                     <div class="product-card">
 
                         <div class="product-image">
-
-                            <?php
-                            $name = strtolower($product['product_name']);
-
-                            if (strpos($name, 'cooler') !== false) {
-                                $image = 'cpu-cooler.png';
-                            } elseif (strpos($name, 'wifi') !== false || strpos($name, 'adapter') !== false) {
-                                $image = 'wifi-adapter.png';
-                            } elseif (strpos($name, 'hdd') !== false) {
-                                $image = 'hdd.png';
-                            } elseif (strpos($name, 'ssd') !== false) {
-                                $image = 'ssd.png';
-                            } elseif (strpos($name, 'monitor') !== false) {
-                                $image = 'monitor.png';
-                            } elseif (strpos($name, 'keyboard') !== false) {
-                                $image = 'keyboard.png';
-                            } elseif (strpos($name, 'mouse') !== false) {
-                                $image = 'mouse.png';
-                            } else {
-                                $image = 'monitor.png';
-                            }
-                            ?>
-
-                            <img src="assets/images/products/<?php echo $image; ?>"
-                                alt="<?php echo htmlspecialchars($product['product_name']); ?>">
-
+                            <img
+                                src="assets/images/products/<?php echo htmlspecialchars($product['image'] ?? ''); ?>"
+                                alt="<?php echo htmlspecialchars($product['product_name']); ?>"
+                            >
                         </div>
-                        <div class="product-info">
 
-                            <span class="product-brand">
-                                <?php echo htmlspecialchars($product['brand']); ?>
-                            </span>
+                        <div class="product-info">
 
                             <h3>
                                 <?php echo htmlspecialchars($product['product_name']); ?>
                             </h3>
+
+                            <p class="product-brand">
+                                <?php echo htmlspecialchars($product['brand']); ?>
+                            </p>
 
                             <p class="product-price">
                                 ৳<?php echo number_format($product['price'], 2); ?>
@@ -150,24 +240,30 @@ $result = $conn->query($sql);
                                 Stock: <?php echo (int)$product['stock']; ?>
                             </p>
 
-                            <form action="add_to_cart.php" method="POST" class="add-to-cart-form">
-                                <input type="hidden" name="product_id"
-                                    value="<?php echo (int)$product['id']; ?>">
 
-                                <?php if ($product['stock'] > 0): ?>
+                            <?php if ($product['stock'] > 0): ?>
 
-                                    <button class="add-cart-btn" type="submit">
+                                <form class="add-to-cart-form" method="POST" action="add_to_cart.php">
+
+                                    <input
+                                        type="hidden"
+                                        name="product_id"
+                                        value="<?php echo $product['id']; ?>"
+                                    >
+
+                                    <button type="submit" class="add-cart-btn">
                                         Add to Cart
                                     </button>
 
-                                <?php else: ?>
+                                </form>
 
-                                    <button class="out-of-stock-btn" type="button" disabled>
-                                        Out of Stock
-                                    </button>
+                            <?php else: ?>
 
-                                <?php endif; ?>
-                            </form>
+                                <button class="add-cart-btn" disabled>
+                                    Out of Stock
+                                </button>
+
+                            <?php endif; ?>
 
                         </div>
 
@@ -177,7 +273,11 @@ $result = $conn->query($sql);
 
             <?php else: ?>
 
-                <p>No products available.</p>
+                <div class="no-products">
+                    <h3>No products found!</h3>
+                    <p>Try another search or category.</p>
+                    <a href="index.php#products">View All Products</a>
+                </div>
 
             <?php endif; ?>
 
@@ -195,10 +295,14 @@ $result = $conn->query($sql);
 
     </footer>
 
+
+    <!-- Add to Cart Script -->
     <script>
+
         document.querySelectorAll('.add-to-cart-form').forEach(form => {
 
             form.addEventListener('submit', async function(e) {
+
                 e.preventDefault();
 
                 const button = form.querySelector('.add-cart-btn');
@@ -208,6 +312,7 @@ $result = $conn->query($sql);
                 button.textContent = 'Adding...';
 
                 try {
+
                     const formData = new FormData(form);
                     formData.append('ajax', '1');
 
@@ -219,8 +324,8 @@ $result = $conn->query($sql);
                     const data = await response.json();
 
                     if (data.success) {
-                        button.textContent = 'Added ✓';
 
+                        button.textContent = 'Added ✓';
                         showCartMessage(data.message);
 
                         setTimeout(() => {
@@ -229,27 +334,36 @@ $result = $conn->query($sql);
                         }, 1000);
 
                     } else {
+
                         button.textContent = originalText;
                         button.disabled = false;
                         showCartMessage(data.message);
+
                     }
 
                 } catch (error) {
+
                     button.textContent = originalText;
                     button.disabled = false;
                     showCartMessage('Something went wrong!');
+
                 }
+
             });
 
         });
 
+
         function showCartMessage(message) {
+
             let notification = document.getElementById('cart-notification');
 
             if (!notification) {
+
                 notification = document.createElement('div');
                 notification.id = 'cart-notification';
                 document.body.appendChild(notification);
+
             }
 
             notification.textContent = message;
@@ -260,8 +374,10 @@ $result = $conn->query($sql);
             notification.timer = setTimeout(() => {
                 notification.classList.remove('show');
             }, 2500);
+
         }
-        </script>
+
+    </script>
 
 </body>
 </html>

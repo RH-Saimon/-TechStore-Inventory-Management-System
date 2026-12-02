@@ -133,6 +133,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         </form>
 
+
     </div>
 
     <p class="login-footer">&copy; <?php echo date('Y'); ?> TechStore. All rights reserved.</p>

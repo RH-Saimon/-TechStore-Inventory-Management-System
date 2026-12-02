@@ -8,7 +8,6 @@ if (!isset($_SESSION['last_order_id'])) {
 
 $order_id = $_SESSION['last_order_id'];
 
-unset($_SESSION['last_order_id']);
 ?>
 
 <!DOCTYPE html>
@@ -66,6 +65,10 @@ unset($_SESSION['last_order_id']);
         <div class="success-note">
             We will contact you regarding your order.
         </div>
+
+        <a href="invoice.php?id=<?php echo (int)$order_id; ?>" class="success-shopping-btn">
+            Download Invoice PDF ↓
+        </a>
 
         <a href="index.php" class="success-shopping-btn">
             Continue Shopping →

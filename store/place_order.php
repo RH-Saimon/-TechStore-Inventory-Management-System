@@ -2,7 +2,7 @@
 session_start();
 
 include '../config/db.php';
-
+require_once '../includes/order_confirmation_mail.php';
 // Check cart
 if (!isset($_SESSION['cart']) || empty($_SESSION['cart'])) {
     header("Location: cart.php");
@@ -14,12 +14,16 @@ $customer_name = trim($_POST['customer_name'] ?? '');
 $phone = trim($_POST['phone'] ?? '');
 $address = trim($_POST['address'] ?? '');
 $payment_method = $_POST['payment_method'] ?? 'COD';
+$email = trim($_POST['email'] ?? '');
 
 // Validate customer information
-if ($customer_name === '' || $phone === '' || $address === '') {
+if ($customer_name === '' || $phone === '' || $email === '' || $address === '') {
     die("Please fill in all required fields.");
 }
 
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    die("Please enter a valid email address.");
+}
 if ($payment_method !== 'COD') {
     die("Invalid payment method.");
 }
@@ -76,14 +80,15 @@ try {
 
     // Insert order
     $sql = "INSERT INTO orders
-            (customer_name, phone, address, payment_method, total_amount)
-            VALUES (?, ?, ?, ?, ?)";
+            (customer_name, phone, email, address, payment_method, total_amount)
+            VALUES (?, ?, ?, ?, ?, ?)";
 
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param(
-        "ssssd",
+        $stmt->bind_param(
+        "sssssd",
         $customer_name,
         $phone,
+        $email,
         $address,
         $payment_method,
         $total_amount
@@ -130,6 +135,15 @@ try {
 
     // Commit transaction
     $conn->commit();
+
+    // Send order confirmation email
+    sendStoreOrderConfirmationEmail(
+        $email,
+        $customer_name,
+        $order_id,
+        $validated_products,
+        $total_amount
+    );
 
     // Clear cart
     unset($_SESSION['cart']);

@@ -109,6 +109,45 @@
                     <span>Orders</span>
                 </a>
             </li>
+            <li>
+                <a href="/Techstore/register.php"
+                class="<?php echo ($current_page == 'register.php') ? 'active' : ''; ?>">
+
+                    <span class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M3 21v-2a6 6 0 0 1 12 0v2"/>
+                            <path d="M19 8v6"/>
+                            <path d="M16 11h6"/>
+                        </svg>
+                    </span>
+
+                    <span>Create Admin</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/Techstore/admins.php"
+                class="<?php echo ($current_page == 'admins.php') ? 'active' : ''; ?>">
+
+                    <span class="menu-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M3 21v-2a6 6 0 0 1 12 0v2"/>
+                            <path d="M19 8v6"/>
+                            <path d="M16 11h6"/>
+                        </svg>
+                    </span>
+
+                    <span>Manage Admins</span>
+                </a>
+            </li>
 
         </ul>
 

@@ -1910,6 +1910,9 @@ body:has(.login-container) {
 
 
 /* Logout Section */
+.sidebar {
+    position: relative;
+}
 
 .sidebar-logout {
     position: absolute;
@@ -1921,14 +1924,16 @@ body:has(.login-container) {
 }
 
 .sidebar-logout a {
-    display: flex;
+    display: inline-flex;
+    width: 100%;
+    box-sizing: border-box;
     align-items: center;
     gap: 12px;
     padding: 12px 15px;
     color: #f87171;
     text-decoration: none;
     border-radius: 8px;
-    transition: all 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sidebar-logout a:hover {

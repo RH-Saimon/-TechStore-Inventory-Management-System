@@ -135,6 +135,10 @@ $items_result = $stmt->get_result();
                         </select>
                     </div>
 
+                    <a href="invoice.php?id=<?php echo $order_id; ?>" target="_blank" class="btn btn-primary">
+                        Download Invoice PDF
+                    </a>
+
                     <button type="submit" class="update-status-btn">
                         Update Status
                     </button>
